@@ -17,7 +17,7 @@ namespace OneDimensionalArrayConsole
             double[] numbers = new double[n];
             Random random = new Random();
 
-            foreach (int i in numbers)
+            for (int i = 0; i < numbers.Length; i++)
             {
                 double value = -2.9 + random.NextDouble() * (60.3 + 2.9);
                 numbers[i] = Math.Round(value, 1);
@@ -30,7 +30,7 @@ namespace OneDimensionalArrayConsole
             int minIndex = 0;
             int maxIndex = 0;
 
-            foreach (int i in numbers)
+            for (int i = 1; i < numbers.Length; i++)
             {
                 if (numbers[i] < numbers[minIndex])
                 {
