@@ -1,0 +1,48 @@
+﻿<Window x:Class="WpfApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Лабораторна робота №3 — одновимірний масив (варіант 2)"
+        Height="480" Width="720" MinHeight="420" MinWidth="560"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Введення n -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal">
+            <Label Content="Кількість елементів n:" VerticalAlignment="Center"/>
+            <TextBox x:Name="txtN" Width="80" Height="26" Margin="6,0,12,0"
+                     VerticalContentAlignment="Center" Text="10"/>
+            <Button x:Name="btnCalculate" Content="Обробити масив" Height="26" Padding="14,0"
+                    IsDefault="True" Click="btnCalculate_Click"/>
+        </StackPanel>
+
+        <TextBlock Grid.Row="1" Margin="0,10,0,4" FontWeight="SemiBold"
+                   Text="Початковий масив ([-2.9; 60.3], 1 дробовий знак):"/>
+        <TextBox x:Name="txtInitial" Grid.Row="2" Grid.RowSpan="2" MinHeight="60" IsReadOnly="True"
+                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+
+        <TextBlock Grid.Row="4" Margin="0,10,0,4" FontWeight="SemiBold"
+                   Text="1. Мінімум, максимум та добуток індексів елементів між ними:"/>
+        <TextBox x:Name="txtProduct" Grid.Row="5" IsReadOnly="True" TextWrapping="Wrap"
+                 MinHeight="50" MaxHeight="90" VerticalScrollBarVisibility="Auto"/>
+
+        <Grid Grid.Row="6" Margin="0,10,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <TextBlock Margin="0,0,0,4" FontWeight="SemiBold"
+                       Text="2. Масив після сортування елементів між мінімумом і максимумом за спаданням:"/>
+            <TextBox x:Name="txtSorted" Grid.Row="1" MinHeight="60" IsReadOnly="True"
+                     TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+        </Grid>
+    </Grid>
+</Window>
